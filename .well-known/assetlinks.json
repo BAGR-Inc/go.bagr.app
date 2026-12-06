@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "inc.bagr.app",
+      "sha256_cert_fingerprints": [
+        "2B:C1:D2:9F:31:55:E0:6E:88:9A:DD:52:42:3F:42:09:14:8C:48:9C:FF:7D:39:76:3C:21:2C:81:55:96:EF:35",
+        "F6:07:C6:87:34:57:F2:91:A4:61:52:11:ED:72:0A:38:7C:0E:D0:EE:72:F2:11:04:5A:3C:F7:40:F4:2C:11:CB"
+      ]
+    }
+  }
+]

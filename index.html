@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://go.bagr.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BAGR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://go.bagr.app/og.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Live on BAGR</title>
+<meta property="og:title" content="Live on BAGR">
+<meta property="og:description" content="Beats made and auctioned live. Tap to watch.">
+<meta property="og:site_name" content="BAGR">
+<meta name="theme-color" content="#0F0F0F">
+<style>
+  :root { --bg:#0F0F0F; --card:#161816; --text:#F4F5F4; --muted:#9A9E9B; --green:#60EF0C; --line:rgba(255,255,255,.08); }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+         font:16px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+         display:flex; align-items:center; justify-content:center; padding:24px 16px; }
+  main { width:100%; max-width:420px; text-align:center; }
+  .logo { font-weight:900; font-size:44px; letter-spacing:-1px; }
+  .logo span { color:var(--green); }
+  h1 { font-size:22px; margin:28px 0 8px; }
+  p { color:var(--muted); margin:0 0 24px; }
+  .btn { display:block; width:100%; padding:16px; border-radius:16px; font-weight:600; font-size:17px;
+         text-decoration:none; margin-bottom:12px; }
+  .primary { background:var(--green); color:#0F0F0F; }
+  .card { margin-top:32px; padding:20px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+  .card h2 { font-size:15px; margin:0 0 14px; font-weight:600; }
+  .secondary { border:1px solid rgba(255,255,255,.5); color:var(--text); }
+  .note { font-size:13px; margin:12px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">BAGR<span>.</span></div>
+  <h1 id="title">Someone's live on BAGR</h1>
+  <p>Beats made and auctioned live.</p>
+  <a id="open" class="btn primary" href="https://bagr.app">Open in BAGR</a>
+  <div class="card">
+    <h2>Don't have BAGR yet?</h2>
+    <a class="btn secondary" href="https://testflight.apple.com/join/2JJFCrjv">Get it on iPhone</a>
+    <a class="btn secondary" href="https://yqsrntkmipqkkdakssmp.supabase.co/storage/v1/object/public/app-downloads/BAGR.apk">Get it on Android</a>
+    <p class="note">Then come back and tap Open in BAGR.</p>
+  </div>
+</main>
+<script>
+  // go.bagr.app/live/<stream id> — the link the BAGR app shares.
+  // go.bagr.app/p/<producer id> — a producer's profile.
+  var parts = location.pathname.split('/').filter(Boolean);
+  var uuid = /^[0-9a-f-]{36}$/i.test(parts[1] || '') ? parts[1] : null;
+  var app = null;
+  if (uuid && parts[0] === 'live') app = 'io.bagr.app://auction/' + uuid;
+  if (uuid && parts[0] === 'p') {
+    app = 'io.bagr.app://producer/' + uuid;
+    document.getElementById('title').textContent = 'Check out this producer on BAGR';
+  }
+  if (app) {
+    document.getElementById('open').href = app;
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      // Installed: the phone switches to BAGR. Not installed: nothing happens
+      // and the download links stay on screen.
+      setTimeout(function () { location.href = app; }, 300);
+    }
+  } else {
+    document.getElementById('title').textContent = 'BAGR';
+  }
+</script>
+</body>
+</html>

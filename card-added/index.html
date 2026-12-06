@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>BAGR card</title>
+<meta name="theme-color" content="#0F0F0F">
+<style>
+  :root { --bg:#0F0F0F; --text:#F4F5F4; --muted:#9A9E9B; --green:#60EF0C; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+         font:16px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+         display:flex; align-items:center; justify-content:center; padding:24px 16px; }
+  main { width:100%; max-width:420px; text-align:center; }
+  .logo { font-weight:900; font-size:44px; letter-spacing:-1px; }
+  .logo span { color:var(--green); }
+  h1 { font-size:22px; margin:28px 0 8px; }
+  p { color:var(--muted); margin:0 0 24px; }
+  .btn { display:block; width:100%; padding:16px; border-radius:16px; font-weight:600; font-size:17px;
+         text-decoration:none; background:var(--green); color:#0F0F0F; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">BAGR<span>.</span></div>
+  <h1 id="title">Card saved</h1>
+  <p id="lead">You can go back to BAGR.</p>
+  <a class="btn" id="open" href="io.bagr.app://card-return?card=ok">Back to BAGR</a>
+</main>
+<script>
+  // Stripe's card page returns here (stripe-setup-checkout success_url /
+  // cancel_url) and this hands the browser back to the app, which is waiting
+  // for io.bagr.app://card-return. The card itself is recorded by Stripe's
+  // webhook, not by this page.
+  var ok = /[?&]status=ok\b/.test(location.search);
+  var target = 'io.bagr.app://card-return?card=' + (ok ? 'ok' : 'cancel');
+  if (!ok) {
+    document.getElementById('title').textContent = 'No card added';
+    document.getElementById('lead').textContent = 'Nothing was saved. You can go back to BAGR.';
+  }
+  document.getElementById('open').href = target;
+  location.replace(target);
+</script>
+</body>
+</html>
